@@ -51,9 +51,8 @@ const THEMES = {
       y: "#7fb236", // yerba
       b: "#c27a3a", // calabaza
       d: "#8a4b1c", // base
-      w: "#ffffff", // ojos
-      k: "#24140a", // pupilas y boca
-      c: "#f08c7f", // cachetes
+      h: "#e0a066", // luz (lado izquierdo)
+      o: "#a5622b", // sombra (lado derecho)
     },
     text: "#f0f6fc",
     textMuted: "#9198a1",
@@ -67,16 +66,15 @@ const THEMES = {
       y: "#6a9a2a",
       b: "#b0692c",
       d: "#7a4012",
-      w: "#ffffff",
-      k: "#2b1a0e",
-      c: "#e8796b",
+      h: "#d08a4f",
+      o: "#93541f",
     },
     text: "#1f2328",
     textMuted: "#59636e",
   },
 };
 
-// Personaje: un mate con carita (pixel art). La base queda en y = 0 y está centrado en x = 0.
+// Personaje: un mate con luz y sombra (pixel art). La base queda en y = 0 y está centrado en x = 0.
 // Las letras son claves de THEMES[*].mate; "." es transparente.
 const SPRITE = [
   "........s..",
@@ -84,12 +82,12 @@ const SPRITE = [
   "......s....",
   "..yyysyyy..",
   ".vvvvvvvvv.",
-  ".bbbbbbbbb.",
-  "bbwkbbbwkbb",
-  "bbbbbbbbbbb",
-  "bcbkbbbkbcb",
-  "bbbbkkkbbbb",
-  ".bbbbbbbbb.",
+  ".bhbbbbbbo.",
+  "bhhbbbbbbob",
+  "bhbbbbbbbob",
+  "bhbbbbbbbob",
+  "bbbbbbbbbob",
+  ".bbbbbbboo.",
   "..ddddddd..",
 ];
 const PIXEL = 1.4;
