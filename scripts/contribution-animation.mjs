@@ -20,8 +20,9 @@ const CELL = 10; // tamaño de cada día
 const GAP = 4; // separación entre días
 const STEP = CELL + GAP;
 const PAD_X = 16;
-const LABEL_HEIGHT = 22; // franja de arriba para el contador de contribuciones
-const LABEL_BASELINE = 15;
+const LABEL_HEIGHT = 28; // franja de arriba para el contador de contribuciones
+const LABEL_BASELINE = 20;
+const LABEL_SIZE = 18;
 const LABEL_FONT = `-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif`;
 const PAD_TOP = 30; // espacio entre el contador y la grilla, para los saltos
 const PAD_BOTTOM = 10;
@@ -300,7 +301,7 @@ function buildSvg({ weeks, total }, theme, hopSeconds) {
   const totalText = total.toLocaleString("en-US");
   const label = `Contribution graph (${totalText} contributions in the last year) with a character hopping across it`;
   const counter =
-    `<text x="${PAD_X}" y="${LABEL_BASELINE}" font-family="${LABEL_FONT}" font-size="13" fill="${theme.textMuted}">` +
+    `<text x="${PAD_X}" y="${LABEL_BASELINE}" font-family="${LABEL_FONT}" font-size="${LABEL_SIZE}" fill="${theme.textMuted}">` +
     `<tspan font-weight="600" fill="${theme.text}">${totalText}</tspan> contributions in the last year</text>`;
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${label}">` +
