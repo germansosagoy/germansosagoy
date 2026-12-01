@@ -1,6 +1,6 @@
 ### Hi there 👋
 
-Software Developer based in Argentina 🌍, focused on continuous learning and on improving how people work together in a team.
+Software Developer based in Argentina, focused on continuous learning and on improving how people work together in a team.
 
 🖥️ [Portfolio](https://germansosagoy.framer.ai/) · ✉️ [germanesosagoy@gmail.com](mailto:germanesosagoy@gmail.com) · 🤝 Open to collaborating on interesting projects
 
