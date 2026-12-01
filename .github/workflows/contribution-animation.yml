@@ -1,0 +1,47 @@
+name: Contribution animation
+
+on:
+  schedule:
+    - cron: "17 6 * * *" # todos los días a las 06:17 UTC
+  workflow_dispatch: # botón "Run workflow" para correrlo a mano
+  push:
+    branches: [main]
+    paths:
+      - scripts/contribution-animation.mjs
+      - .github/workflows/contribution-animation.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-animation
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Generar SVGs
+        run: node scripts/contribution-animation.mjs --user "${{ github.repository_owner }}" --out dist
+        env:
+          # Opcional: creá el secret CONTRIBUTIONS_TOKEN (un PAT con scope read:user)
+          # si querés que cuenten tus contribuciones privadas.
+          GITHUB_TOKEN: ${{ secrets.CONTRIBUTIONS_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Commitear si cambió
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+            exit 0
+          fi
+          git commit -m "chore: actualizar animación de contribuciones"
+          git push
