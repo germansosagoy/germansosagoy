@@ -2,7 +2,7 @@
 
 Software Developer based in Argentina, focused on continuous learning and on improving how people work together in a team.
 
-🖥️ [Portfolio](https://germansosagoy.framer.ai/) · ✉️ [germanesosagoy@gmail.com](mailto:germanesosagoy@gmail.com) · 🤝 Open to collaborating on interesting projects
+[Portfolio](https://germansosagoy.framer.ai/) · [germanesosagoy@gmail.com](mailto:germanesosagoy@gmail.com) · Open to collaborating on interesting projects
 
 <p align="center">
   <picture>
@@ -12,7 +12,7 @@ Software Developer based in Argentina, focused on continuous learning and on imp
 </p>
 
 <details>
-  <summary>🏅 Holopin badges</summary>
+  <summary>Holopin badges</summary>
   <br>
   <a href="https://holopin.io/@germansosagoy"><img src="https://holopin.me/germansosagoy" alt="An image of @germansosagoy's Holopin badges, which is a link to view their full Holopin profile"></a>
 </details>
