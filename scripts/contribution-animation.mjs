@@ -19,16 +19,15 @@ import { parseArgs } from "node:util";
 const CELL = 10; // tamaño de cada día
 const GAP = 4; // separación entre días
 const STEP = CELL + GAP;
-const PAD_X = 16;
-const LABEL_HEIGHT = 28; // franja de arriba para el contador de contribuciones
-const LABEL_BASELINE = 20;
-const LABEL_SIZE = 18;
+const PAD_X = 8;
+const LABEL_BASELINE = 14; // contador de contribuciones, arriba a la izquierda
+const LABEL_SIZE = 14;
 const LABEL_FONT = `-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif`;
-const PAD_TOP = 30; // espacio entre el contador y la grilla, para los saltos
-const PAD_BOTTOM = 10;
+const GRID_TOP = 46; // deja lugar para el contador y para que el personaje salte sin taparlo
+const PAD_BOTTOM = 8;
 
 const AIR = 0.65; // fracción de cada segmento que el personaje está en el aire
-const JUMP = 14; // altura del salto por encima de la celda más alta (px)
+const JUMP = 10; // altura del salto por encima de la celda más alta (px)
 const DIP = 2; // cuánto se hunde la celda al aterrizar (px)
 const DIP_DOWN = 0.06; // momento del hundimiento (fracción de segmento tras aterrizar)
 const DIP_UP = 0.3; // momento en que vuelve a su lugar
@@ -46,39 +45,54 @@ const THEMES = {
   dark: {
     levels: ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"],
     flash: "#ffd33d",
-    body: "#a371f7",
-    bodyDark: "#6e40c9",
-    eye: "#ffffff",
-    pupil: "#0d1117",
+    mate: {
+      s: "#c9d1d9", // bombilla
+      v: "#b1bac4", // virola (borde de metal)
+      y: "#7fb236", // yerba
+      b: "#c27a3a", // calabaza
+      d: "#8a4b1c", // base
+      w: "#ffffff", // ojos
+      k: "#24140a", // pupilas y boca
+      c: "#f08c7f", // cachetes
+    },
     text: "#f0f6fc",
     textMuted: "#9198a1",
   },
   light: {
     levels: ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
     flash: "#f2b705",
-    body: "#8250df",
-    bodyDark: "#5a32a3",
-    eye: "#ffffff",
-    pupil: "#1f2328",
+    mate: {
+      s: "#8c959f",
+      v: "#afb8c1",
+      y: "#6a9a2a",
+      b: "#b0692c",
+      d: "#7a4012",
+      w: "#ffffff",
+      k: "#2b1a0e",
+      c: "#e8796b",
+    },
     text: "#1f2328",
     textMuted: "#59636e",
   },
 };
 
-// Personaje (pixel art). Los pies quedan en y = 0 y está centrado en x = 0.
-// a: punta de la antena · s: antena · b: cuerpo · w: ojo · k: pupila · m: boca · f: patas
+// Personaje: un mate con carita (pixel art). La base queda en y = 0 y está centrado en x = 0.
+// Las letras son claves de THEMES[*].mate; "." es transparente.
 const SPRITE = [
-  "....a....",
-  "....s....",
-  "..bbbbb..",
-  ".bbbbbbb.",
-  ".bwkbwkb.",
-  ".bbbbbbb.",
-  ".bbbmbbb.",
-  "..bbbbb..",
-  "..f...f..",
+  "........s..",
+  ".......s...",
+  "......s....",
+  "..yyysyyy..",
+  ".vvvvvvvvv.",
+  ".bbbbbbbbb.",
+  "bbwkbbbwkbb",
+  "bbbbbbbbbbb",
+  "bcbkbbbkbcb",
+  "bbbbkkkbbbb",
+  ".bbbbbbbbb.",
+  "..ddddddd..",
 ];
-const PIXEL = 1.5;
+const PIXEL = 1.4;
 
 // ---------- Datos ----------
 
@@ -189,7 +203,7 @@ function anim({ tag = "animateTransform", attr = "transform", type, frames, dur,
 }
 
 function sprite(theme) {
-  const colors = { a: theme.flash, s: theme.bodyDark, b: theme.body, w: theme.eye, k: theme.pupil, m: theme.pupil, f: theme.bodyDark };
+  const colors = theme.mate;
   const w = SPRITE[0].length * PIXEL;
   const h = SPRITE.length * PIXEL;
   let out = "";
@@ -207,7 +221,7 @@ function sprite(theme) {
 function buildSvg({ weeks, total }, theme, hopSeconds) {
   const n = weeks.length;
   const width = PAD_X * 2 + n * STEP - GAP;
-  const gridTop = LABEL_HEIGHT + PAD_TOP;
+  const gridTop = GRID_TOP;
   const gridBottom = gridTop + 7 * STEP - GAP;
   const height = gridBottom + PAD_BOTTOM;
   const cellX = (w) => PAD_X + w * STEP;
@@ -299,7 +313,7 @@ function buildSvg({ weeks, total }, theme, hopSeconds) {
   });
 
   const totalText = total.toLocaleString("en-US");
-  const label = `Contribution graph (${totalText} contributions in the last year) with a character hopping across it`;
+  const label = `Contribution graph (${totalText} contributions in the last year) with a mate hopping across it`;
   const counter =
     `<text x="${PAD_X}" y="${LABEL_BASELINE}" font-family="${LABEL_FONT}" font-size="${LABEL_SIZE}" fill="${theme.textMuted}">` +
     `<tspan font-weight="600" fill="${theme.text}">${totalText}</tspan> contributions in the last year</text>`;
